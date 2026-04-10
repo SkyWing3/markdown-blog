@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { Spinner, Text } from "@heroui/react";
-import { ArrowLeft, Trash2 } from "lucide-react";
+import { ArrowLeft, Trash2, Edit3 } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import axios from "axios";
@@ -52,13 +52,22 @@ export default function PostDetail() {
           <ArrowLeft size={14} className="mr-1 group-hover:-translate-x-0.5 transition-transform" />
           Volver
         </button>
-        <button 
-          onClick={handleDelete}
-          className="flex items-center text-[12px] font-medium text-[#86868b] hover:text-[#ff3b30] transition-colors uppercase tracking-wider"
-        >
-          <Trash2 size={13} className="mr-1.5" />
-          Eliminar
-        </button>
+        <div className="flex items-center gap-4">
+          <button 
+            onClick={() => navigate(`/edit/${id}`)}
+            className="flex items-center text-[12px] font-medium text-[#86868b] hover:text-[#1d1d1f] transition-colors uppercase tracking-wider"
+          >
+            <Edit3 size={13} className="mr-1.5" />
+            Editar
+          </button>
+          <button 
+            onClick={handleDelete}
+            className="flex items-center text-[12px] font-medium text-[#86868b] hover:text-[#ff3b30] transition-colors uppercase tracking-wider"
+          >
+            <Trash2 size={13} className="mr-1.5" />
+            Eliminar
+          </button>
+        </div>
       </div>
 
       <header className="mb-12">

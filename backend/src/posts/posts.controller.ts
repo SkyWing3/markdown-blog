@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body, Param, Delete } from '@nestjs/common';
+import { Controller, Get, Post, Put, Body, Param, Delete } from '@nestjs/common';
 import { PostsService } from './posts.service';
 
 @Controller('posts')
@@ -18,6 +18,11 @@ export class PostsController {
   @Post()
   create(@Body() postData: { title: string; content: string }) {
     return this.postsService.create(postData);
+  }
+
+  @Put(':id')
+  update(@Param('id') id: string, @Body() postData: { title?: string; content?: string }) {
+    return this.postsService.update(+id, postData);
   }
 
   @Delete(':id')

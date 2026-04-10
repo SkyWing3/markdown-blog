@@ -27,6 +27,7 @@ function App() {
           <Route path="/" element={<PostList />} />
           <Route path="/post/:id" element={<PostDetail />} />
           <Route path="/create" element={<CreatePost />} />
+          <Route path="/edit/:id" element={<CreatePost />} />
         </Routes>
       </div>
       
